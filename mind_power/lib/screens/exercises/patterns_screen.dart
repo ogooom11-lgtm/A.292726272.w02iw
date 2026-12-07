@@ -12,8 +12,6 @@ import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 import '../../widgets/geo_tile.dart';
 
-enum _PatternKind { colorCycle, shapeCycle, numberStep }
-
 class PatternsScreen extends StatefulWidget {
   const PatternsScreen({super.key});
 

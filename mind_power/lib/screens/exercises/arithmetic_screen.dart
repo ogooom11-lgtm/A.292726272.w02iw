@@ -168,7 +168,7 @@ class _ArithmeticScreenState extends State<ArithmeticScreen> {
   }
 
   List<String> _fractionOptions(int num, int den, int level) {
-    final options = <String>['${num}/$den'];
+    final options = <String>['$num/$den'];
     while (options.length < 4) {
       final d = rnd(_rng, 2, 6 + level);
       final n = rnd(_rng, 1, d);

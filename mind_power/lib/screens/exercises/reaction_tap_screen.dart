@@ -87,7 +87,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       _waiting = true;
       _active = false;
     });
-    await Future.delayed(Duration(
+    await Future.delayed<void>(Duration(
         milliseconds: rnd(_rng, 700, 1500)));
     if (!mounted) return;
     setState(() {
@@ -95,12 +95,11 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       _active = true;
       _activeStart = DateTime.now().millisecondsSinceEpoch;
       _target = Offset(
-        rnd(_rng, 40, max(80, _area.width - 140).round()),
-        rnd(_rng, 40, max(80, _area.height - 140).round()),
+        rnd(_rng, 40, max(80, _area.width - 140).round()).toDouble(),
+        rnd(_rng, 40, max(80, _area.height - 140).round()).toDouble(),
       );
     });
-    final t0 = DateTime.now().millisecondsSinceEpoch;
-    await Future.delayed(Duration(milliseconds: _timeoutMs + 150));
+    await Future.delayed<void>(Duration(milliseconds: _timeoutMs + 150));
     if (!mounted) return;
     if (_active) {
       setState(() {
@@ -129,7 +128,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       });
       if (themeStateOf(context).vibration) HapticFeedback.mediumImpact();
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('${ms} مللي ثانية')));
+          .showSnackBar(SnackBar(content: Text('$ms مللي ثانية')));
     } else {
       setState(() => _errors++);
       if (themeStateOf(context).vibration) HapticFeedback.lightImpact();

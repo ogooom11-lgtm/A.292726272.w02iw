@@ -144,7 +144,7 @@ class _EyeTrainingScreenState extends State<EyeTrainingScreen> {
   void _open(String key) {
     final screen = exerciseScreenFor(key);
     if (screen == null) return;
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
   }
 }
 

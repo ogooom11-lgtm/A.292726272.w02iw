@@ -36,7 +36,7 @@ class TrainingScreen extends StatelessWidget {
                     final screen = exerciseScreenFor(def.key);
                     if (screen == null) return;
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => screen),
+                      MaterialPageRoute<void>(builder: (_) => screen),
                     );
                   },
                 ),

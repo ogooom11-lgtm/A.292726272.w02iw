@@ -322,8 +322,8 @@ class _ExerciseSummaryDialogState extends State<ExerciseSummaryDialog> {
               ),
               child: Text(
                 levelAfter == levelBefore
-                    ? 'المستوى ثابت: ${levelAfter}'
-                    : '${levelAfter > levelBefore ? 'ارتقى' : 'انخفض'} المستوى: ${levelBefore} → ${levelAfter}',
+                    ? 'المستوى ثابت: $levelAfter'
+                    : '${levelAfter > levelBefore ? 'ارتقى' : 'انخفض'} المستوى: $levelBefore → $levelAfter',
                 style: TextStyle(color: accent, fontWeight: FontWeight.w700),
               ),
             ),
@@ -382,6 +382,6 @@ class _ExerciseSummaryDialogState extends State<ExerciseSummaryDialog> {
 
 String _formatTime(int ms) {
   final s = (ms / 1000).ceil();
-  if (s < 60) return '${s} ث';
+  if (s < 60) return '$s ث';
   return '${s / 60} د';
 }

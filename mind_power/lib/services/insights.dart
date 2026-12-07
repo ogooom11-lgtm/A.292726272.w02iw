@@ -120,7 +120,7 @@ class Insights {
       }
     }
 
-    if (tips.length == 0) {
+    if (tips.isEmpty) {
       tips.add((
         icon: Icons.emoji_events_outlined,
         title: 'استمر بالتدريب',

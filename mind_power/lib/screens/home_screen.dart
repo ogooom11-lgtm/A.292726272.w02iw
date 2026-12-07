@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final key = exerciseDefs[DateTime.now().microsecond % exerciseDefs.length].key;
     final screen = exerciseScreenFor(key);
     if (screen == null) return;
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
   }
 
   @override
@@ -80,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
         : p.exercises.values
             .map((e) => e.level)
             .reduce((a, b) => a > b ? a : b);
-    final goalProgress = _goalMinutes <= 0 ? 0.0 : (_doneMinutes / _goalMinutes).clamp<double>(0.0, 1.0);
+    final goalProgress = _goalMinutes <= 0 ? 0.0 : (_doneMinutes / _goalMinutes).clamp(0.0, 1.0).toDouble();
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
               context,
               label: 'ابدأ تدريب اليوم',
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const TrainingScreen()),
+                MaterialPageRoute<void>(builder: (_) => const TrainingScreen()),
               ),
             ),
             const SizedBox(height: 12),

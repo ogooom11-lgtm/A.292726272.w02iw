@@ -52,7 +52,7 @@ class ProgressCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: accent.withValues(alpha: 0.4)),
                   ),
-                  child: Text('المستوى ${level}',
+                  child: Text('المستوى $level',
                       style: TextStyle(
                           color: accent,
                           fontWeight: FontWeight.w700,
@@ -76,7 +76,7 @@ class ProgressCard extends StatelessWidget {
             const SizedBox(height: 10),
             Row(
               children: [
-                Text('الجولات: ${rounds}', style: theme.textTheme.bodySmall),
+                Text('الجولات: $rounds', style: theme.textTheme.bodySmall),
                 const Spacer(),
                 Text(bestTimeText, style: theme.textTheme.bodySmall),
               ],

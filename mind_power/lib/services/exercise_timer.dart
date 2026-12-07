@@ -25,5 +25,5 @@ class ExerciseTimer {
     _timer = null;
   }
 
-  String get text => '${_elapsed}ث';
+  String get text => '$_elapsedث';
 }

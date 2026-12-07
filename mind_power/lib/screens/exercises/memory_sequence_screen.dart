@@ -112,7 +112,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
   }
 
   void _watchTick() async {
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed<void>(const Duration(seconds: 2));
     if (!mounted) return;
     setState(() => _watching = false);
   }
@@ -292,7 +292,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
       bool selected = false,
       bool correct = false,
       bool wrong = false}) {
-    final size = 68.0;
+    const size = 68.0;
     if (item.kind == _ItemKind.number) {
       return Container(
         width: size,
