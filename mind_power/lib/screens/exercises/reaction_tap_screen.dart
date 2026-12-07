@@ -95,21 +95,20 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       _active = true;
       _activeStart = DateTime.now().millisecondsSinceEpoch;
       _target = Offset(
-        rnd(_rng, 40, max(80, _area.width - 140)),
-        rnd(_rng, 40, max(80, _area.height - 140)),
+        rnd(_rng, 40, max(80, _area.width - 140).round()),
+        rnd(_rng, 40, max(80, _area.height - 140).round()),
       );
     });
     final t0 = DateTime.now().millisecondsSinceEpoch;
     await Future.delayed(Duration(milliseconds: _timeoutMs + 150));
     if (!mounted) return;
     if (_active) {
-      final lateMs = DateTime.now().millisecondsSinceEpoch - t0;
       setState(() {
         _active = false;
         _total++;
         _errors++;
       });
-      if (themeStateOf(context).vibration) HapticFeedback.light();
+      if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('انتهى الوقت — أبطأ قليلاً')));
       _proceed();
@@ -133,7 +132,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
           .showSnackBar(SnackBar(content: Text('${ms} مللي ثانية')));
     } else {
       setState(() => _errors++);
-      if (themeStateOf(context).vibration) HapticFeedback.light();
+      if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
     }
     _round++;
     _avgText = _sessionMs == 0 || _correct == 0
@@ -173,7 +172,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(

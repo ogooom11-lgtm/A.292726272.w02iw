@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../app/app_theme.dart';
 import '../app/theme_state.dart';
 import '../services/local_storage.dart';
-import '../utils/app_constants.dart';
 
 /// شاشة أول تشغيل: شرح الأقسام، الخصوصية، الحدود الصحية، وتحديد الهدف اليومي.
 class OnboardingScreen extends StatefulWidget {

@@ -130,7 +130,7 @@ class _ThemeHolder extends InheritedNotifier<ThemeState> {
     if (holder == null) {
       throw StateError('ThemeState not found in widget tree');
     }
-    return holder.notifier;
+    return holder.notifier!;
   }
 }
 

@@ -9,7 +9,6 @@ import '../../app/theme_state.dart';
 import '../../services/exercise_timer.dart';
 import '../../services/local_storage.dart';
 import '../../services/training_engine.dart';
-import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 import '../../widgets/geo_tile.dart';
 
@@ -120,7 +119,7 @@ class _AttentionScreenState extends State<AttentionScreen> {
     _roundTimer?.cancel();
     _roundTimer = Timer(
       const Duration(seconds: 20),
-      (_) => _roundEnd(),
+      () => _roundEnd(),
     );
   }
 
@@ -132,7 +131,7 @@ class _AttentionScreenState extends State<AttentionScreen> {
         _errors++;
         _wrongIdx.add(index);
       });
-      if (themeStateOf(context).vibration) HapticFeedback.light();
+      if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('ليس الهدف المطلوب')));
       return;
@@ -191,7 +190,7 @@ class _AttentionScreenState extends State<AttentionScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(

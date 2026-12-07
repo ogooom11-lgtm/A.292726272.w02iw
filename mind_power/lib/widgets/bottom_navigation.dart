@@ -45,8 +45,9 @@ class MainBottomNav extends StatelessWidget {
     );
   }
 
-  Widget _navItem((IconData icon, IconData iconSel, String label), bool selected,
-      Color accent, VoidCallback onTap) {
+  Widget _navItem(
+      (IconData, IconData, String) item, bool selected, Color accent,
+      VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedSize(
@@ -62,13 +63,13 @@ class MainBottomNav extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                selected ? iconSel : icon,
+                selected ? item.$2 : item.$1,
                 color: selected ? accent : const Color(0xFF5A6B8C),
                 size: 24,
               ),
               const SizedBox(height: 4),
               Text(
-                label,
+                item.$3,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w400,

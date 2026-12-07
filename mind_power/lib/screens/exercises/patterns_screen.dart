@@ -176,7 +176,7 @@ class _PatternsScreenState extends State<PatternsScreen> {
     return a.shape == b.shape;
   }
 
-  void _answer(int index) {
+  void _selectAnswer(int index) {
     if (_optionState != OptionState.idle) return;
     final ok = _same(_options[index], _answer);
     setState(() {
@@ -189,7 +189,7 @@ class _PatternsScreenState extends State<PatternsScreen> {
         _errors++;
       }
     });
-    if (themeStateOf(context).vibration) HapticFeedback.light();
+    if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
     Future.delayed(const Duration(milliseconds: 600), () {
       if (!mounted) return;
       _questionInRound++;
@@ -232,7 +232,7 @@ class _PatternsScreenState extends State<PatternsScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(
@@ -301,7 +301,7 @@ class _PatternsScreenState extends State<PatternsScreen> {
               children: [
                 for (var i = 0; i < _options.length; i++)
                   GestureDetector(
-                    onTap: () => _answer(i),
+                    onTap: () => _selectAnswer(i),
                     child: SizedBox(
                       width: 70,
                       height: 70,

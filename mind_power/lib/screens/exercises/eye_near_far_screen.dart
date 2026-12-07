@@ -71,7 +71,7 @@ class _EyeNearFarScreenState extends State<EyeNearFarScreen> {
     _phaseTimer?.cancel();
     final dur = _phase == _Phase.near ? const Duration(seconds: 4)
         : const Duration(seconds: 4);
-    _phaseTimer = Timer(dur, (_) {
+    _phaseTimer = Timer(dur, () {
       if (!mounted || !_active) return;
       _advance();
     });
@@ -133,7 +133,7 @@ class _EyeNearFarScreenState extends State<EyeNearFarScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(

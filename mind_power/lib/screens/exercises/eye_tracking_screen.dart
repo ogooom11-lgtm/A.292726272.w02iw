@@ -16,7 +16,7 @@ class EyeTrackingScreen extends StatefulWidget {
   State<EyeTrackingScreen> createState() => _EyeTrackingScreenState();
 }
 
-class _EyeTrackingScreenState extends State<EyeTrackingScreen> with TickerProviderStateMixin
+class _EyeTrackingScreenState extends State<EyeTrackingScreen>
     with SingleTickerProviderStateMixin {
   static const String exerciseKey = 'eye_tracking';
 
@@ -128,7 +128,7 @@ class _EyeTrackingScreenState extends State<EyeTrackingScreen> with TickerProvid
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(

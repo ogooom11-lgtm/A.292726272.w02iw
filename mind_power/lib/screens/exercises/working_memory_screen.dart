@@ -75,7 +75,7 @@ class _WorkingMemoryScreenState extends State<WorkingMemoryScreen> {
 
   void _startRound() {
     final n = (_level + 1).clamp(2, 6);
-    final items = List.generate(n, () => rnd(_rng, 2, 9 + _level * 2));
+    final items = List.generate(n, (_) => rnd(_rng, 2, 9 + _level * 2));
     final qCount = (_level / 2).clamp(1, 3).round();
     final questions = <({String question, int answer, List<String> options})>[];
     for (var i = 0; i < qCount; i++) {
@@ -142,7 +142,7 @@ class _WorkingMemoryScreenState extends State<WorkingMemoryScreen> {
       }
       _qIndex++;
       if (!ok && themeStateOf(context).vibration) {
-        HapticFeedback.light();
+        HapticFeedback.lightImpact();
       }
     });
     if (_qIndex >= _questions.length) {
@@ -184,7 +184,7 @@ class _WorkingMemoryScreenState extends State<WorkingMemoryScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(

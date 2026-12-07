@@ -12,6 +12,41 @@ class TrainingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = themeStateOf(context);
+    final sections = <Widget>[];
+    for (final category in ExerciseCategory.values) {
+      final exercises = exerciseDefs
+          .where((e) => e.category == category)
+          .toList();
+      if (exercises.isEmpty) continue;
+      sections.add(_SectionHeader(category: category, count: exercises.length));
+      sections.add(const SizedBox(height: 12));
+      sections.add(
+        SizedBox(
+          height: (exercises.length * 112).toDouble() +
+              (exercises.length - 1) * 14,
+          child: Wrap(
+            spacing: 14,
+            runSpacing: 14,
+            children: [
+              for (final def in exercises)
+                _ExerciseCard(
+                  def: def,
+                  rounds: theme.sessionRounds,
+                  onTap: () {
+                    final screen = exerciseScreenFor(def.key);
+                    if (screen == null) return;
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => screen),
+                    );
+                  },
+                ),
+            ],
+          ),
+        ),
+      );
+      sections.add(const SizedBox(height: 22));
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -30,37 +65,7 @@ class TrainingScreen extends StatelessWidget {
               style: TextStyle(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 18),
-            for (final category in ExerciseCategory.values) {
-              final exercises = exerciseDefs
-                  .where((e) => e.category == category)
-                  .toList();
-              if (exercises.isEmpty) continue;
-              _SectionHeader(category: category, count: exercises.length),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: (exercises.length * 112).toDouble() +
-                    (exercises.length - 1) * 14,
-                child: Wrap(
-                  spacing: 14,
-                  runSpacing: 14,
-                  children: [
-                    for (final def in exercises)
-                      _ExerciseCard(
-                        def: def,
-                        rounds: theme.sessionRounds,
-                        onTap: () {
-                          final screen = exerciseScreenFor(def.key);
-                          if (screen == null) return;
-                          Navigator.of(context).push(
-                            MaterialPageRoute(builder: (_) => screen),
-                          );
-                        },
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 22),
-            },
+            ...sections,
           ],
         ),
       ),
@@ -133,8 +138,7 @@ class _ExerciseCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(def.label,
-                        style: theme.textTheme.titleSmall),
+                    Text(def.label, style: theme.textTheme.titleSmall),
                     const SizedBox(height: 4),
                     Text(def.description,
                         style: TextStyle(

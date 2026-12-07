@@ -86,19 +86,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 12),
-                  for (final def in exerciseDefs) {
-                    final ep = p.progressOf(def.key);
-                    ProgressCard(
-                      def: def,
-                      level: ep?.level ?? 1,
-                      accuracy: ep?.accuracy ?? 0.0,
-                      rounds: ep?.totalRounds ?? 0,
-                      bestTimeText: ep?.bestTimeMs == 0
-                          ? '—'
-                          : 'الأفضل: ${_fmtTime(ep!.bestTimeMs)}',
-                      bestAccuracy: ep?.bestAccuracy ?? 0.0,
-                    ),
-                  },
+                  ..._skillCards(p),
                   const SizedBox(height: 24),
                 ],
               ),
@@ -153,6 +141,22 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           ),
       ],
     );
+  }
+
+  List<ProgressCard> _skillCards(UserProgress p) {
+    return [
+      for (final def in exerciseDefs)
+        ProgressCard(
+          def: def,
+          level: p.progressOf(def.key)?.level ?? 1,
+          accuracy: p.progressOf(def.key)?.accuracy ?? 0.0,
+          rounds: p.progressOf(def.key)?.totalRounds ?? 0,
+          bestTimeText: p.progressOf(def.key)?.bestTimeMs == 0
+              ? '—'
+              : 'الأفضل: ${_fmtTime(p.progressOf(def.key)!.bestTimeMs)}',
+          bestAccuracy: p.progressOf(def.key)?.bestAccuracy ?? 0.0,
+        ),
+    ];
   }
 
   Widget _weeklyChart(UserProgress p) {

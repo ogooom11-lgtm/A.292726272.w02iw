@@ -128,7 +128,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
     });
   }
 
-  void _answer(int index) {
+  void _selectAnswer(int index) {
     if (_optionState != OptionState.idle) return;
     final expectedIndex = _answer ? 0 : 1;
     final ok = index == expectedIndex;
@@ -143,7 +143,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
         _errors++;
       }
     });
-    if (themeStateOf(context).vibration) HapticFeedback.light();
+    if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
     Future.delayed(const Duration(milliseconds: 500), () {
       if (!mounted) return;
       setState(() {
@@ -185,7 +185,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(
@@ -248,7 +248,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
                 for (var i = 0; i < _options.length; i++)
                   AnswerOption(
                     label: _options[i],
-                    onTap: () => _answer(i),
+                    onTap: () => _selectAnswer(i),
                     state: _selected == i ? _optionState : OptionState.idle,
                   ),
               ],

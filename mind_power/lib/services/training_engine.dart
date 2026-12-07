@@ -1,6 +1,5 @@
 import '../models/training_result.dart';
 import '../models/user_progress.dart';
-import '../utils/app_constants.dart';
 import 'adaptive_difficulty.dart';
 import 'local_storage.dart';
 

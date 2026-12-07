@@ -150,7 +150,7 @@ class _LogicScreenState extends State<LogicScreen> {
     _question = '$name يلعب $activity. من الذي يلعب $activity ؟';
   }
 
-  void _answer(int index) {
+  void _selectAnswer(int index) {
     if (_optionState != OptionState.idle) return;
     final ok = _options[index] == _answer;
     setState(() {
@@ -163,7 +163,7 @@ class _LogicScreenState extends State<LogicScreen> {
         _errors++;
       }
     });
-    if (themeStateOf(context).vibration) HapticFeedback.light();
+    if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
     Future.delayed(const Duration(milliseconds: 600), () {
       if (!mounted) return;
       _optionState = OptionState.idle;
@@ -203,7 +203,7 @@ class _LogicScreenState extends State<LogicScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(
@@ -261,7 +261,7 @@ class _LogicScreenState extends State<LogicScreen> {
                   for (var i = 0; i < _options.length; i++)
                     AnswerOption(
                       label: _options[i],
-                      onTap: () => _answer(i),
+                      onTap: () => _selectAnswer(i),
                       state: _selected == i ? _optionState : OptionState.idle,
                     ),
                 ],

@@ -109,7 +109,7 @@ class _ArithmeticScreenState extends State<ArithmeticScreen> {
       case _Mode.div:
         final k = rnd(_rng, 2, 6);
         final a = k * rnd(_rng, 2, 8 + L);
-        return (question: '$a ÷ $k = ؟', answer: (a / k).toString(), options: _intOptions(a / k, L));
+        return (question: '$a ÷ $k = ؟', answer: (a / k).round().toString(), options: _intOptions((a / k).round(), L));
       case _Mode.percent:
         // x * p / 100 = ans — نختار p ثم نحسب x لضمان عدد صحيح.
         for (var attempt = 0; attempt < 20; attempt++) {
@@ -223,11 +223,11 @@ class _ArithmeticScreenState extends State<ArithmeticScreen> {
       _total++;
       _errors++;
     });
-    if (themeStateOf(context).vibration) HapticFeedback.light();
+    if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
     Future.delayed(const Duration(milliseconds: 800), _proceed);
   }
 
-  void _answer(int index) {
+  void _selectAnswer(int index) {
     if (_optionState != OptionState.idle) return;
     final ok = _options[index] == _answer;
     setState(() {
@@ -243,8 +243,8 @@ class _ArithmeticScreenState extends State<ArithmeticScreen> {
     });
     _countdown?.cancel();
     _countdown = null;
-    if (themeStateOf(context).vibration) HapticFeedback.light();
-    Future.delayed(const Duration(milliseconds: ok ? 450 : 900), _proceed);
+    if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
+    Future.delayed(Duration(milliseconds: ok ? 450 : 900), _proceed);
   }
 
   void _proceed() {
@@ -284,7 +284,7 @@ class _ArithmeticScreenState extends State<ArithmeticScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(
@@ -364,7 +364,7 @@ class _ArithmeticScreenState extends State<ArithmeticScreen> {
                         for (var i = 0; i < _options.length; i++)
                           AnswerOption(
                             label: _options[i],
-                            onTap: () => _answer(i),
+                            onTap: () => _selectAnswer(i),
                             state: _selected == i ? _optionState : OptionState.idle,
                           ),
                       ],

@@ -252,7 +252,7 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Future<void> _import(BuildContext context, ThemeState theme) async {
-    final pre = await Clipboard.getData();
+    final pre = await Clipboard.getData(Clipboard.kTextPlain);
     final controller = TextEditingController(text: pre?.text ?? '');
     final text = await showDialog<String>(
       context: context,

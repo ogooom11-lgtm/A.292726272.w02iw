@@ -80,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
         : p.exercises.values
             .map((e) => e.level)
             .reduce((a, b) => a > b ? a : b);
-    final goalProgress = _goalMinutes <= 0 ? 0 : (_doneMinutes / _goalMinutes).clamp(0.0, 1.0);
+    final goalProgress = _goalMinutes <= 0 ? 0.0 : (_doneMinutes / _goalMinutes).clamp<double>(0.0, 1.0);
 
     return Scaffold(
       backgroundColor: AppColors.background,

@@ -27,7 +27,7 @@ class _EyeTrainingScreenState extends State<EyeTrainingScreen> {
 
   Future<void> _load() async {
     final eye = await LocalStorage.loadEyeSettings();
-    final settings = await LocalStorage.loadSettings();
+    final settings = await LocalStorage.loadSettings() ?? {};
     if (mounted) {
       setState(() {
         _speed = eye.speed;

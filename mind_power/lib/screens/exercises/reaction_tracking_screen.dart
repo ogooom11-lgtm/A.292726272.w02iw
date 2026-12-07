@@ -9,7 +9,6 @@ import '../../app/theme_state.dart';
 import '../../services/exercise_timer.dart';
 import '../../services/local_storage.dart';
 import '../../services/training_engine.dart';
-import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 
 class ReactionTrackingScreen extends StatefulWidget {
@@ -21,7 +20,7 @@ class ReactionTrackingScreen extends StatefulWidget {
 }
 
 class _ReactionTrackingScreenState
-    extends State<ReactionTrackingScreen> with TickerProviderStateMixin
+    extends State<ReactionTrackingScreen>
     with SingleTickerProviderStateMixin {
   static const String exerciseKey = 'reaction_tracking';
 
@@ -125,7 +124,7 @@ class _ReactionTrackingScreenState
         _errors++;
       }
     });
-    if (themeStateOf(context).vibration) HapticFeedback.light();
+    if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
     if (ok) {
       _controller.stop();
       setState(() => _round++);
@@ -163,7 +162,7 @@ class _ReactionTrackingScreenState
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(

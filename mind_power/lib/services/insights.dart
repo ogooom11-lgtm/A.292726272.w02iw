@@ -21,7 +21,7 @@ class Insights {
     for (final e in p.exercises.entries) {
       final def = exerciseByKey(e.key);
       if (def == null) continue;
-      if (best == null || e.value.accuracy > best!.value.accuracy) {
+      if (best == null || e.value.accuracy > best.value.accuracy) {
         best = Entry(def: def, value: e.value);
       }
     }
@@ -39,7 +39,7 @@ class Insights {
       final def = exerciseByKey(e.key);
       if (def == null) continue;
       if (e.value.totalQuestions < 3) continue;
-      if (weak == null || e.value.accuracy < weak!.value.accuracy) {
+      if (weak == null || e.value.accuracy < weak.value.accuracy) {
         weak = Entry(def: def, value: e.value);
       }
     }
@@ -81,7 +81,7 @@ class Insights {
     // توازن الأقسام.
     var brain = 0;
     var arithmetic = 0;
-    var reaction = 0;
+    var reactionRounds = 0;
     for (final e in p.exercises.entries) {
       final def = exerciseByKey(e.key);
       if (def == null) continue;
@@ -91,12 +91,12 @@ class Insights {
         case ExerciseCategory.arithmetic:
           arithmetic += e.value.totalRounds;
         case ExerciseCategory.reaction:
-          reaction += e.value.totalRounds;
+          reactionRounds += e.value.totalRounds;
         case ExerciseCategory.eye:
           break;
       }
     }
-    final total = brain + arithmetic + reaction;
+    final total = brain + arithmetic + reactionRounds;
     if (total > 0) {
       final min = total / 3;
       if (brain > min * 2) {
@@ -111,7 +111,7 @@ class Insights {
           title: 'وسّع مهاراتك',
           text: 'الحساب هو نقطة قوتك — اضيف تمارين الذاكرة أو الاستجابة لتوازن التطور.',
         ));
-      } else if (reaction > min * 2) {
+      } else if (reactionRounds > min * 2) {
         tips.add((
           icon: Icons.psychology_outlined,
           title: 'وسّع مهاراتك',

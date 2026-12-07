@@ -9,7 +9,6 @@ import '../../app/theme_state.dart';
 import '../../services/exercise_timer.dart';
 import '../../services/local_storage.dart';
 import '../../services/training_engine.dart';
-import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 import '../../widgets/geo_tile.dart';
 
@@ -136,7 +135,7 @@ class _ReactionDiscriminationScreenState
         _errors++;
         _wrongIdx.add(index);
       });
-      if (themeStateOf(context).vibration) HapticFeedback.light();
+      if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
       return;
     }
     setState(() {
@@ -190,7 +189,7 @@ class _ReactionDiscriminationScreenState
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(

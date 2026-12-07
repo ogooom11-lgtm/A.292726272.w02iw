@@ -152,7 +152,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
         _wrongIdx.add(index);
         _placed.add(index);
       });
-      if (themeStateOf(context).vibration) HapticFeedback.light();
+      if (themeStateOf(context).vibration) HapticFeedback.lightImpact();
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('خطأ — حاول مجدداً')));
     }
@@ -196,7 +196,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
       skipped: _skipped,
     );
     if (!mounted) return;
-    await showDialog(
+    await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => ExerciseSummaryDialog(
