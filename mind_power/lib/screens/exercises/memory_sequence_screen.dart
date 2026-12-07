@@ -112,7 +112,7 @@ class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
   }
 
   void _watchTick() async {
-    await Future.delayed<void>(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
     setState(() => _watching = false);
   }

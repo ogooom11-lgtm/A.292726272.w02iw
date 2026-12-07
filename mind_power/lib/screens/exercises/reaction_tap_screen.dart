@@ -87,7 +87,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       _waiting = true;
       _active = false;
     });
-    await Future.delayed<void>(Duration(
+    await Future.delayed(Duration(
         milliseconds: rnd(_rng, 700, 1500)));
     if (!mounted) return;
     setState(() {
@@ -99,7 +99,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
         rnd(_rng, 40, max(80, _area.height - 140).round()).toDouble(),
       );
     });
-    await Future.delayed<void>(Duration(milliseconds: _timeoutMs + 150));
+    await Future.delayed(Duration(milliseconds: _timeoutMs + 150));
     if (!mounted) return;
     if (_active) {
       setState(() {

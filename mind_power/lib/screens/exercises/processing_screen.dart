@@ -106,7 +106,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
         expected = n.isEven;
       case 1:
         final a = rnd(_rng, 1, 9 + _level * 2);
-        final b = rnd(_rng, 1, 9 + _level * 2);
+        var b = rnd(_rng, 1, 9 + _level * 2);
         while (b == a) {
           b = rnd(_rng, 1, 9 + _level * 2);
         }
