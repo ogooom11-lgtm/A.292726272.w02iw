@@ -44,8 +44,8 @@ class GeoTile extends StatelessWidget {
           shape: shape,
           color: effective,
           borderColor: selected
-              ? effective.withOpacity(0.5)
-              : effective.withOpacity(0.25),
+              ? effective.withValues(alpha: 0.5)
+              : effective.withValues(alpha: 0.25),
           borderWidth: selected ? 3 : 0,
         ),
       ),

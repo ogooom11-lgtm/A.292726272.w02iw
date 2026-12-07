@@ -31,33 +31,30 @@ ThemeData buildAppTheme(ThemeState state) {
     surface: AppColors.surface,
     onSurface: AppColors.textPrimary,
     outline: borderColor,
-    outlineVariant: borderColor.withOpacity(0.5),
+    outlineVariant: borderColor,
     error: AppColors.danger,
   );
 
-  return ThemeData(
+  final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     scaffoldBackgroundColor: AppColors.background,
     cardColor: cardColor,
-    dialogBackgroundColor: AppColors.surface,
-    dividerColor: borderColor,
     splashFactory: InkSparkle.splashFactory,
-    fillColor: AppColors.surface,
-    textTheme: scheme.textTheme.copyWith(
-      titleLarge: scheme.textTheme.titleLarge?.copyWith(
-        color: AppColors.textPrimary,
-        fontWeight: FontWeight.w700,
-      ),
-      titleMedium: scheme.textTheme.titleMedium?.copyWith(
-        color: AppColors.textPrimary,
-        fontWeight: FontWeight.w600,
-      ),
-      bodyLarge: scheme.textTheme.bodyLarge?.copyWith(color: AppColors.textPrimary),
-      bodyMedium: scheme.textTheme.bodyMedium?.copyWith(color: AppColors.textPrimary),
-      bodySmall: scheme.textTheme.bodySmall?.copyWith(color: textSecondary),
-    ),
+    dividerColor: borderColor,
   );
+
+  final textTheme = base.textTheme.copyWith(
+    titleLarge: const TextStyle(
+        color: AppColors.textPrimary, fontWeight: FontWeight.w700),
+    titleMedium: const TextStyle(
+        color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+    bodyLarge: const TextStyle(color: AppColors.textPrimary),
+    bodyMedium: const TextStyle(color: AppColors.textPrimary),
+    bodySmall: TextStyle(color: textSecondary),
+  );
+
+  return base.copyWith(textTheme: textTheme);
 }
 
 /// أسلوب موحّد لبطاقات التطبيق (داكن أنيق بحدود زرقاء خفيفة).
@@ -70,7 +67,7 @@ BoxDecoration appCardDecoration(BuildContext context, {double radius = 16}) {
     border: Border.all(color: theme.dividerColor, width: 1),
     boxShadow: [
       BoxShadow(
-        color: accent.withOpacity(0.08),
+        color: accent.withValues(alpha: 0.08),
         blurRadius: 24,
         offset: const Offset(0, 8),
       ),

@@ -43,7 +43,7 @@ class LocalStorage {
   }
 
   static Future<bool> getFlag(String key) async {
-    final s = await loadSettings();
+    final s = await loadSettings() ?? {};
     return s[key] as bool? ?? false;
   }
 

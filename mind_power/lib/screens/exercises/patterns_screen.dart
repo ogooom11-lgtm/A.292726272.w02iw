@@ -14,14 +14,14 @@ import '../../widgets/geo_tile.dart';
 
 enum _PatternKind { colorCycle, shapeCycle, numberStep }
 
-class PatternsScreen extends ConsumerStatefulWidget {
+class PatternsScreen extends StatefulWidget {
   const PatternsScreen({super.key});
 
   @override
-  ConsumerState<PatternsScreen> createState() => _PatternsScreenState();
+  State<PatternsScreen> createState() => _PatternsScreenState();
 }
 
-class _PatternsScreenState extends ConsumerState<PatternsScreen> {
+class _PatternsScreenState extends State<PatternsScreen> {
   static const String exerciseKey = 'patterns';
 
   final _rng = Random();

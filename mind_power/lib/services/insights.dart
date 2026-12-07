@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../models/user_progress.dart';
 import '../utils/app_constants.dart';
 

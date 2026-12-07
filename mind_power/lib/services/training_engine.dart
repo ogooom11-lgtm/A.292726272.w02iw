@@ -7,7 +7,8 @@ import 'local_storage.dart';
 /// المحرك الموحّد لحفظ نتائج الجولات وتحديث مستوى الصعوبة.
 class TrainingEngine {
   /// يسجل نتيجة جولة تدريب ويحدّث التكيُف والسجل المحلي.
-  static Future<(TrainingResult result, int levelBefore, int levelAfter)> recordResult(
+  static Future<({TrainingResult result, int levelBefore, int levelAfter})>
+      recordResult(
     String exerciseKey,
     int correct,
     int total,

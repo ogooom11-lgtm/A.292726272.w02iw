@@ -11,14 +11,14 @@ import '../../services/training_engine.dart';
 import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 
-class ProcessingScreen extends ConsumerStatefulWidget {
+class ProcessingScreen extends StatefulWidget {
   const ProcessingScreen({super.key});
 
   @override
-  ConsumerState<ProcessingScreen> createState() => _ProcessingScreenState();
+  State<ProcessingScreen> createState() => _ProcessingScreenState();
 }
 
-class _ProcessingScreenState extends ConsumerState<ProcessingScreen> {
+class _ProcessingScreenState extends State<ProcessingScreen> {
   static const String exerciseKey = 'processing';
 
   final _rng = Random();
@@ -30,6 +30,14 @@ class _ProcessingScreenState extends ConsumerState<ProcessingScreen> {
     'أخضر': Color(0xFF34D399),
     'أصفر': Color(0xFFFBBF24),
   };
+
+  static const kPalette = <Color>[
+    Color(0xFFF87171),
+    Color(0xFF2FB6FF),
+    Color(0xFF34D399),
+    Color(0xFFFBBF24),
+    Color(0xFFA78BFA),
+  ];
 
   int _level = 1;
   int _rounds = 5;

@@ -9,16 +9,16 @@ import '../../services/local_storage.dart';
 import '../../services/training_engine.dart';
 import '../../widgets/exercise_shell.dart';
 
-class EyeNearFarScreen extends ConsumerStatefulWidget {
+class EyeNearFarScreen extends StatefulWidget {
   const EyeNearFarScreen({super.key});
 
   @override
-  ConsumerState<EyeNearFarScreen> createState() => _EyeNearFarScreenState();
+  State<EyeNearFarScreen> createState() => _EyeNearFarScreenState();
 }
 
 enum _Phase { near, far }
 
-class _EyeNearFarScreenState extends ConsumerState<EyeNearFarScreen> {
+class _EyeNearFarScreenState extends State<EyeNearFarScreen> {
   static const String exerciseKey = 'eye_near_far';
   static const int _cycles = 3;
 
@@ -196,7 +196,7 @@ class _EyeNearFarScreenState extends ConsumerState<EyeNearFarScreen> {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                                color: accent.withOpacity(0.5), blurRadius: 40),
+                                color: accent.withValues(alpha: 0.5), blurRadius: 40),
                           ],
                         ),
                       ),
@@ -215,7 +215,7 @@ class _EyeNearFarScreenState extends ConsumerState<EyeNearFarScreen> {
                         width: 24,
                         height: 24,
                         decoration: BoxDecoration(
-                          color: accent.withOpacity(0.7),
+                          color: accent.withValues(alpha: 0.7),
                           shape: BoxShape.circle,
                         ),
                       ),

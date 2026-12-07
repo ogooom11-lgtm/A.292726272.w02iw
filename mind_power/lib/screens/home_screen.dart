@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _quickTrain() {
-    final key = exerciseDefs[DateTime.now().microseconds % exerciseDefs.length].key;
+    final key = exerciseDefs[DateTime.now().microsecond % exerciseDefs.length].key;
     final screen = exerciseScreenFor(key);
     if (screen == null) return;
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
@@ -59,7 +59,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = themeStateOf(context);
     final p = _progress;
     final todayKey = DailyGoal.todayKey();
 
@@ -80,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ? 1
         : p.exercises.values
             .map((e) => e.level)
-            .reduce(int max);
+            .reduce((a, b) => a > b ? a : b);
     final goalProgress = _goalMinutes <= 0 ? 0 : (_doneMinutes / _goalMinutes).clamp(0.0, 1.0);
 
     return Scaffold(
@@ -232,7 +231,7 @@ class _GoalCard extends StatelessWidget {
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: accent.withOpacity(0.4), width: 1),
+        side: BorderSide(color: accent.withValues(alpha: 0.4), width: 1),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -289,13 +288,13 @@ class _TipCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: accent.withOpacity(0.08),
+        color: accent.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: accent.withOpacity(0.35), width: 1),
+        border: Border.all(color: accent.withValues(alpha: 0.35), width: 1),
       ),
       child: Row(
         children: [
-          const Icon(Icons.eye_outlined, size: 24),
+          const Icon(Icons.visibility_outlined, size: 24),
           const SizedBox(width: 12),
           const Expanded(
             child: Text(

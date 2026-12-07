@@ -21,7 +21,9 @@ class BarChart extends StatelessWidget {
     final values = data.map((e) => e.value).toList();
     final maxVal = values.isEmpty
         ? 1.0
-        : (values.every((v) => v == 0) ? 1.0 : values.reduce(double max) * 1.15);
+        : (values.every((v) => v == 0)
+            ? 1.0
+            : values.reduce((a, b) => a > b ? a : b) * 1.15);
 
     return Card(
       shape: RoundedRectangleBorder(
@@ -46,54 +48,7 @@ class BarChart extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  for (final item in data)
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            height: 8,
-                            child: Text(
-                              item.value == 0
-                                  ? ''
-                                  : _fmt(item.value),
-                              style: const TextStyle(
-                                  fontSize: 10,
-                                  color: Color(0xFF8FA3C8)),
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Expanded(
-                            child: Align(
-                              alignment: Alignment.bottomCenter,
-                              child: Container(
-                                width: 22,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.bottomCenter,
-                                    end: Alignment.topCenter,
-                                    colors: [
-                                      accent.withOpacity(0.95),
-                                      accent.withOpacity(0.45),
-                                    ],
-                                  ),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                              ),
-                              child: FractionallySizedBox(
-                                heightFactor: (item.value / maxVal).clamp(
-                                    item.value == 0 ? 0.0 : 0.04, 1.0),
-                                child: const SizedBox.shrink(),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(item.label,
-                              style: const TextStyle(
-                                  fontSize: 10, color: Color(0xFF5A6B8C))),
-                        ],
-                      ),
-                    ),
+                  for (final item in data) _bar(item, maxVal, accent),
                 ],
               ),
             ),
@@ -103,7 +58,48 @@ class BarChart extends StatelessWidget {
     );
   }
 
-  String _fmt(double v) => v >= 60
-      ? '${(v / 60).toStringAsFixed(1)}د'
-      : v.toStringAsFixed(0);
+  Widget _bar(({String label, double value}) item, double maxVal, Color accent) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(
+            height: 8,
+            child: Text(
+              item.value == 0 ? '' : _fmt(item.value),
+              style: const TextStyle(fontSize: 10, color: Color(0xFF8FA3C8)),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Expanded(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Container(
+                width: 22,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [
+                      accent.withValues(alpha: 0.95),
+                      accent.withValues(alpha: 0.45),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            item.label,
+            style: const TextStyle(fontSize: 10, color: Color(0xFF5A6B8C)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _fmt(double v) =>
+      v >= 60 ? '${(v / 60).toStringAsFixed(1)}د' : v.toStringAsFixed(0);
 }

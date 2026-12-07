@@ -48,9 +48,9 @@ class ProgressCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: accent.withOpacity(0.14),
+                    color: accent.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: accent.withOpacity(0.4)),
+                    border: Border.all(color: accent.withValues(alpha: 0.4)),
                   ),
                   child: Text('المستوى ${level}',
                       style: TextStyle(

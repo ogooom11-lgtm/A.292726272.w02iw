@@ -11,15 +11,15 @@ import '../../services/training_engine.dart';
 import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 
-class WorkingMemoryScreen extends ConsumerStatefulWidget {
+class WorkingMemoryScreen extends StatefulWidget {
   const WorkingMemoryScreen({super.key});
 
   @override
-  ConsumerState<WorkingMemoryScreen> createState() =>
+  State<WorkingMemoryScreen> createState() =>
       _WorkingMemoryScreenState();
 }
 
-class _WorkingMemoryScreenState extends ConsumerState<WorkingMemoryScreen> {
+class _WorkingMemoryScreenState extends State<WorkingMemoryScreen> {
   static const String exerciseKey = 'working_memory';
 
   final _rng = Random();

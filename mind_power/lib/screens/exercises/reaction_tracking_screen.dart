@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:math';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,16 +12,16 @@ import '../../services/training_engine.dart';
 import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 
-class ReactionTrackingScreen extends ConsumerStatefulWidget {
+class ReactionTrackingScreen extends StatefulWidget {
   const ReactionTrackingScreen({super.key});
 
   @override
-  ConsumerState<ReactionTrackingScreen> createState() =>
+  State<ReactionTrackingScreen> createState() =>
       _ReactionTrackingScreenState();
 }
 
 class _ReactionTrackingScreenState
-    extends ConsumerState<ReactionTrackingScreen>
+    extends State<ReactionTrackingScreen> with TickerProviderStateMixin
     with SingleTickerProviderStateMixin {
   static const String exerciseKey = 'reaction_tracking';
 
@@ -213,10 +213,10 @@ class _ReactionTrackingScreenState
                   width: _area.width * 0.3,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: accent.withOpacity(0.06),
+                      color: accent.withValues(alpha: 0.06),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                          color: accent.withOpacity(0.25), width: 1),
+                          color: accent.withValues(alpha: 0.25), width: 1),
                     ),
                   ),
                 ),
@@ -235,7 +235,7 @@ class _ReactionTrackingScreenState
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                                color: accent.withOpacity(0.6),
+                                color: accent.withValues(alpha: 0.6),
                                 blurRadius: 24),
                           ],
                         ),

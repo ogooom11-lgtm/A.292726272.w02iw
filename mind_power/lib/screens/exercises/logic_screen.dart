@@ -11,14 +11,14 @@ import '../../services/training_engine.dart';
 import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 
-class LogicScreen extends ConsumerStatefulWidget {
+class LogicScreen extends StatefulWidget {
   const LogicScreen({super.key});
 
   @override
-  ConsumerState<LogicScreen> createState() => _LogicScreenState();
+  State<LogicScreen> createState() => _LogicScreenState();
 }
 
-class _LogicScreenState extends ConsumerState<LogicScreen> {
+class _LogicScreenState extends State<LogicScreen> {
   static const String exerciseKey = 'logic';
 
   final _rng = Random();

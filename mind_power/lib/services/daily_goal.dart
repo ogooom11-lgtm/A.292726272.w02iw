@@ -14,7 +14,7 @@ class DailyGoal {
 
   /// حالة الهدف اليومي: الهدف، الزمن المنجز، وهل تحقق الهدف.
   static Future<({int goalMinutes, int doneMinutes, bool reached})> status() async {
-    final s = await LocalStorage.loadSettings();
+    final s = await LocalStorage.loadSettings() ?? {};
     final goal = (s['daily_goal_minutes'] as num?)?.toInt() ?? defaultMinutes;
     final p = await LocalStorage.loadProgress();
     final key = todayKey();

@@ -72,6 +72,9 @@ class ThemeState extends ChangeNotifier {
     persist();
   }
 
+  /// يُستخدم بعد استعادة نسخة احتياطية لإعادة تطبيق الإعدادات.
+  void refresh() => notifyListeners();
+
   Map<String, dynamic> toMap() => {
         'accent': _accent.name,
         'textScale': _textScale,
@@ -131,10 +134,10 @@ class _ThemeHolder extends InheritedNotifier<ThemeState> {
   }
 }
 
-ThemeState themeStateOf(BuildContext context) => ThemeState.of(context);
+ThemeState themeStateOf(BuildContext context) => _ThemeHolder.of(context);
 
 class ThemeInherited extends StatelessWidget {
-  const ThemeInherited({required this.state, required super.child});
+  const ThemeInherited({super.key, required this.state, required this.child});
 
   final ThemeState state;
   final Widget child;

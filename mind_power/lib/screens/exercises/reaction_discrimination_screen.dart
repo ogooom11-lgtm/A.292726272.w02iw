@@ -13,16 +13,16 @@ import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 import '../../widgets/geo_tile.dart';
 
-class ReactionDiscriminationScreen extends ConsumerStatefulWidget {
+class ReactionDiscriminationScreen extends StatefulWidget {
   const ReactionDiscriminationScreen({super.key});
 
   @override
-  ConsumerState<ReactionDiscriminationScreen> createState() =>
+  State<ReactionDiscriminationScreen> createState() =>
       _ReactionDiscriminationScreenState();
 }
 
 class _ReactionDiscriminationScreenState
-    extends ConsumerState<ReactionDiscriminationScreen> {
+    extends State<ReactionDiscriminationScreen> {
   static const String exerciseKey = 'reaction_discrimination';
 
   final _rng = Random();

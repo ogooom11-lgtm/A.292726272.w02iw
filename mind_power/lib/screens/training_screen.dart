@@ -123,7 +123,7 @@ class _ExerciseCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: accent.withOpacity(0.12),
+                  color: accent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Icon(def.icon, color: accent, size: 24),
@@ -144,7 +144,7 @@ class _ExerciseCard extends StatelessWidget {
                       '$rounds جولة',
                       style: TextStyle(
                           fontSize: 11,
-                          color: accent.withOpacity(0.9),
+                          color: accent.withValues(alpha: 0.9),
                           fontWeight: FontWeight.w600),
                     ),
                   ],

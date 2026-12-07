@@ -53,9 +53,9 @@ class ExerciseShell extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: accent.withOpacity(0.14),
+                      color: accent.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: accent.withOpacity(0.4)),
+                      border: Border.all(color: accent.withValues(alpha: 0.4)),
                     ),
                     child: Text('مستوى $level',
                         style: TextStyle(
@@ -67,7 +67,7 @@ class ExerciseShell extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, bottom: 4),
+              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 4),
               child: Row(
                 children: [
                   Expanded(
@@ -166,12 +166,12 @@ class AnswerOption extends StatelessWidget {
       case OptionState.idle:
         break;
       case OptionState.correct:
-        bg = AppColors.success.withOpacity(0.18);
+        bg = AppColors.success.withValues(alpha: 0.18);
         fg = AppColors.success;
         border = AppColors.success;
         break;
       case OptionState.wrong:
-        bg = AppColors.danger.withOpacity(0.16);
+        bg = AppColors.danger.withValues(alpha: 0.16);
         fg = AppColors.danger;
         border = AppColors.danger;
         break;
@@ -187,7 +187,7 @@ class AnswerOption extends StatelessWidget {
             decoration: BoxDecoration(
               color: bg ?? AppColors.cardAlt,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: border ?? accent.withOpacity(0.35), width: 1.5),
+              border: Border.all(color: border ?? accent.withValues(alpha: 0.35), width: 1.5),
             ),
             child: Center(
               child: Text(label,
@@ -228,11 +228,11 @@ class AnswerField extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: accent.withOpacity(0.4), width: 1.5),
+          borderSide: BorderSide(color: accent.withValues(alpha: 0.4), width: 1.5),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: accent.withOpacity(0.4), width: 1.5),
+          borderSide: BorderSide(color: accent.withValues(alpha: 0.4), width: 1.5),
         ),
       ),
     );
@@ -296,7 +296,7 @@ class _ExerciseSummaryDialogState extends State<ExerciseSummaryDialog> {
     return Dialog(
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: accent.withOpacity(0.4))),
+          side: BorderSide(color: accent.withValues(alpha: 0.4))),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -317,7 +317,7 @@ class _ExerciseSummaryDialogState extends State<ExerciseSummaryDialog> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: accent.withOpacity(0.12),
+                color: accent.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -332,11 +332,11 @@ class _ExerciseSummaryDialogState extends State<ExerciseSummaryDialog> {
                 margin: const EdgeInsets.only(top: 12),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF34D399).withOpacity(0.14),
+                  color: const Color(0xFF34D399).withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFF34D399).withOpacity(0.4)),
+                  border: Border.all(color: const Color(0xFF34D399).withValues(alpha: 0.4)),
                 ),
-                child: const Text('🎉 وصلت إلى هدف اليوم! ممتاز — يمكنك التوقف أو إضافة جلسة أخرى.',
+                child: Text('🎉 وصلت إلى هدف اليوم ($_doneMinutes / $_goalMinutes د)! ممتاز — يمكنك التوقف أو إضافة جلسة أخرى.',
                     style: TextStyle(
                         color: Color(0xFF34D399), fontWeight: FontWeight.w700)),
               ),

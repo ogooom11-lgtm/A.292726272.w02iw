@@ -57,9 +57,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 width: 96,
                 height: 96,
                 decoration: BoxDecoration(
-                  color: accent.withOpacity(0.12),
+                  color: accent.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
-                  border: Border.all(color: accent.withOpacity(0.5), width: 2),
+                  border: Border.all(color: accent.withValues(alpha: 0.5), width: 2),
                 ),
                 child: Icon(Icons.psychology_outlined,
                     size: 48, color: accent),
@@ -92,7 +92,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(
-                            color: accent.withOpacity(0.12),
+                            color: accent.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(13),
                           ),
                           child: Icon(s.icon, color: accent, size: 22),
@@ -122,9 +122,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: accent.withOpacity(0.06),
+                color: accent.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: accent.withOpacity(0.3), width: 1),
+                border: Border.all(color: accent.withValues(alpha: 0.3), width: 1),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,12 +171,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: theme.dailyGoalMinutes == g
-                            ? accent.withOpacity(0.16)
+                            ? accent.withValues(alpha: 0.16)
                             : AppColors.cardAlt,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                             color: theme.dailyGoalMinutes == g
-                                ? accent.withOpacity(0.6)
+                                ? accent.withValues(alpha: 0.6)
                                 : AppColors.border,
                             width: 1),
                       ),

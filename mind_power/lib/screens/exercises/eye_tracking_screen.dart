@@ -9,14 +9,14 @@ import '../../services/local_storage.dart';
 import '../../services/training_engine.dart';
 import '../../widgets/exercise_shell.dart';
 
-class EyeTrackingScreen extends ConsumerStatefulWidget {
+class EyeTrackingScreen extends StatefulWidget {
   const EyeTrackingScreen({super.key});
 
   @override
-  ConsumerState<EyeTrackingScreen> createState() => _EyeTrackingScreenState();
+  State<EyeTrackingScreen> createState() => _EyeTrackingScreenState();
 }
 
-class _EyeTrackingScreenState extends ConsumerState<EyeTrackingScreen>
+class _EyeTrackingScreenState extends State<EyeTrackingScreen> with TickerProviderStateMixin
     with SingleTickerProviderStateMixin {
   static const String exerciseKey = 'eye_tracking';
 
@@ -195,7 +195,7 @@ class _EyeTrackingScreenState extends ConsumerState<EyeTrackingScreen>
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                              color: accent.withOpacity(0.6), blurRadius: 26),
+                              color: accent.withValues(alpha: 0.6), blurRadius: 26),
                         ],
                       ),
                     ),

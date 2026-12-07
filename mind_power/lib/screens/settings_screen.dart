@@ -61,8 +61,7 @@ class SettingsScreen extends StatelessWidget {
                   style: TextStyle(color: AppColors.textPrimary)),
               subtitle: const Text('وضوح أعلى للألوان والحدود',
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-              activeColor: accentColorOf(theme.accent),
-              side: BorderSide(color: AppColors.border),
+              activeThumbColor: accentColorOf(theme.accent),
             ),
             const SizedBox(height: 24),
             _SectionTitle('التدريب'),
@@ -118,12 +117,12 @@ class SettingsScreen extends StatelessWidget {
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 color: theme.dailyGoalMinutes == g
-                                    ? accentColorOf(theme.accent).withOpacity(0.16)
+                                    ? accentColorOf(theme.accent).withValues(alpha: 0.16)
                                     : AppColors.cardAlt,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                     color: theme.dailyGoalMinutes == g
-                                        ? accentColorOf(theme.accent).withOpacity(0.6)
+                                        ? accentColorOf(theme.accent).withValues(alpha: 0.6)
                                         : AppColors.border,
                                     width: 1),
                               ),
@@ -153,8 +152,7 @@ class SettingsScreen extends StatelessWidget {
                   style: TextStyle(color: AppColors.textPrimary)),
               subtitle: const Text('مؤثر حسي عند الإجابات',
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-              activeColor: accentColorOf(theme.accent),
-              side: BorderSide(color: AppColors.border),
+              activeThumbColor: accentColorOf(theme.accent),
             ),
             const SizedBox(height: 24),
             _SectionTitle('البيانات والخصوصية'),
@@ -295,7 +293,7 @@ class SettingsScreen extends StatelessWidget {
       return;
     }
     await theme.load();
-    theme.notifyListeners();
+    theme.refresh();
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('تم استعادة البيانات')),

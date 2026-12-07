@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
 import 'theme_state.dart';
-import 'screens/main_shell.dart';
-import 'screens/onboarding_screen.dart';
+import '../screens/main_shell.dart';
+import '../screens/onboarding_screen.dart';
 import '../services/local_storage.dart';
 
 class MindPowerApp extends StatefulWidget {
@@ -52,7 +52,7 @@ class _MindPowerAppState extends State<MindPowerApp> {
           theme: buildAppTheme(_theme),
           home: MediaQuery(
             data: MediaQuery.of(context)
-                .copyWith(textScaleFactor: _theme.textScale),
+                .copyWith(textScaler: TextScaler.linear(_theme.textScale)),
             child: _showOnboarding
                 ? OnboardingScreen(onDone: _dismissOnboarding)
                 : const MainShell(),

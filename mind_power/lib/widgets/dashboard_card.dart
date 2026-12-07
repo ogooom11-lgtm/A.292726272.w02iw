@@ -37,10 +37,10 @@ class DashboardCard extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: accent ? accentColor.withOpacity(0.14) : null,
+                color: accent ? accentColor.withValues(alpha: 0.14) : null,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                    color: accent ? accentColor.withOpacity(0.5) : theme.dividerColor),
+                    color: accent ? accentColor.withValues(alpha: 0.5) : theme.dividerColor),
               ),
               child: Icon(icon,
                   color: accent ? accentColor : theme.colorScheme.primary),

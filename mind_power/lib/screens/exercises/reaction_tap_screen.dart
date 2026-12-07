@@ -12,14 +12,14 @@ import '../../services/training_engine.dart';
 import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 
-class ReactionTapScreen extends ConsumerStatefulWidget {
+class ReactionTapScreen extends StatefulWidget {
   const ReactionTapScreen({super.key});
 
   @override
-  ConsumerState<ReactionTapScreen> createState() => _ReactionTapScreenState();
+  State<ReactionTapScreen> createState() => _ReactionTapScreenState();
 }
 
-class _ReactionTapScreenState extends ConsumerState<ReactionTapScreen> {
+class _ReactionTapScreenState extends State<ReactionTapScreen> {
   static const String exerciseKey = 'reaction_tap';
 
   final _rng = Random();
@@ -233,7 +233,7 @@ class _ReactionTapScreenState extends ConsumerState<ReactionTapScreen> {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: accent.withOpacity(0.6),
+                            color: accent.withValues(alpha: 0.6),
                             blurRadius: 28,
                           ),
                         ],

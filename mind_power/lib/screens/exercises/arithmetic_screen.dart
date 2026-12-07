@@ -12,11 +12,11 @@ import '../../services/training_engine.dart';
 import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 
-class ArithmeticScreen extends ConsumerStatefulWidget {
+class ArithmeticScreen extends StatefulWidget {
   const ArithmeticScreen({super.key});
 
   @override
-  ConsumerState<ArithmeticScreen> createState() => _ArithmeticScreenState();
+  State<ArithmeticScreen> createState() => _ArithmeticScreenState();
 }
 
 enum _Mode {
@@ -30,7 +30,7 @@ enum _Mode {
   chain,
 }
 
-class _ArithmeticScreenState extends ConsumerState<ArithmeticScreen> {
+class _ArithmeticScreenState extends State<ArithmeticScreen> {
   static const String exerciseKey = 'arithmetic';
 
   final _rng = Random();
@@ -388,10 +388,10 @@ class _ArithmeticScreenState extends ConsumerState<ArithmeticScreen> {
         padding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? accent.withOpacity(0.16) : AppColors.cardAlt,
+          color: selected ? accent.withValues(alpha: 0.16) : AppColors.cardAlt,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-              color: selected ? accent.withOpacity(0.6) : AppColors.border,
+              color: selected ? accent.withValues(alpha: 0.6) : AppColors.border,
               width: 1),
         ),
         child: Text(label,

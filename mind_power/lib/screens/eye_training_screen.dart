@@ -61,9 +61,9 @@ class _EyeTrainingScreenState extends State<EyeTrainingScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: accent.withOpacity(0.08),
+                color: accent.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: accent.withOpacity(0.35), width: 1),
+                border: Border.all(color: accent.withValues(alpha: 0.35), width: 1),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,8 +132,7 @@ class _EyeTrainingScreenState extends State<EyeTrainingScreen> {
                 'تذكير بأخذ استراحة كل 20 دقيقة',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
-              activeColor: accent,
-              side: BorderSide(color: AppColors.border),
+              activeThumbColor: accent,
             ),
             const SizedBox(height: 24),
           ],
@@ -185,7 +184,7 @@ class _EyeCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: accent.withOpacity(0.12),
+                  color: accent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Icon(def.icon, color: accent, size: 24),

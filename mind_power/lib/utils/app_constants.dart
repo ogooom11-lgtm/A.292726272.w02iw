@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 /// مجموعات التمارين الرئيسية في التطبيق.

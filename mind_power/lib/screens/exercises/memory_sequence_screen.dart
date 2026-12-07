@@ -12,11 +12,11 @@ import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 import '../../widgets/geo_tile.dart';
 
-class MemorySequenceScreen extends ConsumerStatefulWidget {
+class MemorySequenceScreen extends StatefulWidget {
   const MemorySequenceScreen({super.key});
 
   @override
-  ConsumerState<MemorySequenceScreen> createState() =>
+  State<MemorySequenceScreen> createState() =>
       _MemorySequenceScreenState();
 }
 
@@ -38,7 +38,7 @@ class _Item {
   }
 }
 
-class _MemorySequenceScreenState extends ConsumerState<MemorySequenceScreen> {
+class _MemorySequenceScreenState extends State<MemorySequenceScreen> {
   static const String exerciseKey = 'memory_sequence';
 
   final _rng = Random();

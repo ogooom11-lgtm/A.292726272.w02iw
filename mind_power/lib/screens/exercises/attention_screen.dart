@@ -13,14 +13,14 @@ import '../../utils/app_constants.dart';
 import '../../widgets/exercise_shell.dart';
 import '../../widgets/geo_tile.dart';
 
-class AttentionScreen extends ConsumerStatefulWidget {
+class AttentionScreen extends StatefulWidget {
   const AttentionScreen({super.key});
 
   @override
-  ConsumerState<AttentionScreen> createState() => _AttentionScreenState();
+  State<AttentionScreen> createState() => _AttentionScreenState();
 }
 
-class _AttentionScreenState extends ConsumerState<AttentionScreen> {
+class _AttentionScreenState extends State<AttentionScreen> {
   static const String exerciseKey = 'attention';
 
   final _rng = Random();
